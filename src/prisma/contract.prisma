@@ -9,6 +9,7 @@ model User {
   anilistId            Int      @unique
   username             String
   anilistAccessToken   String   @unique
+  anilistRefreshToken  String
   accessTokenExpiresAt BigInt
   createdAt            DateTime @default(now())
 }

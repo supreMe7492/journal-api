@@ -63,10 +63,31 @@
           },
           "User": {
             "fields": {
+              "accessTokenExpiresAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int8@1",
+                  "kind": "scalar"
+                }
+              },
+              "anilistAccessToken": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "anilistId": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "anilistRefreshToken": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -98,8 +119,17 @@
             "relations": {},
             "storage": {
               "fields": {
+                "accessTokenExpiresAt": {
+                  "column": "accessTokenExpiresAt"
+                },
+                "anilistAccessToken": {
+                  "column": "anilistAccessToken"
+                },
                 "anilistId": {
                   "column": "anilistId"
+                },
+                "anilistRefreshToken": {
+                  "column": "anilistRefreshToken"
                 },
                 "createdAt": {
                   "column": "createdAt"
@@ -165,9 +195,24 @@
             },
             "User": {
               "columns": {
+                "accessTokenExpiresAt": {
+                  "codecId": "pg/int8@1",
+                  "dataType": "pg/int8",
+                  "nullable": false
+                },
+                "anilistAccessToken": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "anilistId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "anilistRefreshToken": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "createdAt": {
@@ -207,6 +252,11 @@
               "uniques": [
                 {
                   "columns": [
+                    "anilistAccessToken"
+                  ]
+                },
+                {
+                  "columns": [
                     "anilistId"
                   ]
                 }
@@ -218,7 +268,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "aac0ffb4b8a19e9ff1d1921b48e70543ed29dcaf30bf2371018adac825ef867f"
+    "storageHash": "bbbfd31aecc5005a87c4761b1d94fd81938c0cdde60a36086db8c7045c90f5c7"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

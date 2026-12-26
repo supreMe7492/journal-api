@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'aac0ffb4b8a19e9ff1d1921b48e70543ed29dcaf30bf2371018adac825ef867f'>;
+  StorageHashBase<'bbbfd31aecc5005a87c4761b1d94fd81938c0cdde60a36086db8c7045c90f5c7'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
@@ -330,7 +330,10 @@ export namespace Models {
     readonly [RelationKeys]?: never;
   };
   export type public_User = {
+    accessTokenExpiresAt: FieldOutputTypes['public']['User']['accessTokenExpiresAt'];
+    anilistAccessToken: FieldOutputTypes['public']['User']['anilistAccessToken'];
     anilistId: FieldOutputTypes['public']['User']['anilistId'];
+    anilistRefreshToken: FieldOutputTypes['public']['User']['anilistRefreshToken'];
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     id: FieldOutputTypes['public']['User']['id'];
     username: FieldOutputTypes['public']['User']['username'];
@@ -399,9 +402,27 @@ type ContractBase = Omit<
             };
             readonly User: {
               columns: {
+                readonly accessTokenExpiresAt: {
+                  readonly dataType: 'pg/int8';
+                  readonly codecId: 'pg/int8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly anilistAccessToken: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly anilistId: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly anilistRefreshToken: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -431,7 +452,10 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['anilistId'] }];
+              uniques: readonly [
+                { readonly columns: readonly ['anilistAccessToken'] },
+                { readonly columns: readonly ['anilistId'] },
+              ];
               indexes: readonly [];
               foreignKeys: readonly [];
             };
@@ -485,9 +509,21 @@ type ContractBase = Omit<
           };
           readonly User: {
             readonly fields: {
+              readonly accessTokenExpiresAt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int8@1' };
+              };
+              readonly anilistAccessToken: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly anilistId: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly anilistRefreshToken: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly createdAt: {
                 readonly nullable: false;
@@ -511,7 +547,10 @@ type ContractBase = Omit<
               readonly table: 'User';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly accessTokenExpiresAt: { readonly column: 'accessTokenExpiresAt' };
+                readonly anilistAccessToken: { readonly column: 'anilistAccessToken' };
                 readonly anilistId: { readonly column: 'anilistId' };
+                readonly anilistRefreshToken: { readonly column: 'anilistRefreshToken' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
                 readonly username: { readonly column: 'username' };

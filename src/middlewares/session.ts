@@ -1,8 +1,8 @@
 import session from "express-session";
-
+import config from "../config/config";
 export const sessionMiddleware = session({
   name: "sid",
-  secret: process.env.SESSION_SECRET!,
+  secret: config.secret,
   resave: false,
   saveUninitialized: false,
 
