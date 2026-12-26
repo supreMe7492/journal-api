@@ -1,0 +1,20 @@
+// use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  anilistId Int      @unique
+  username  String
+  createdAt DateTime @default(now())
+}
+
+model Session {
+  sid    String   @id
+  sess   Json
+  expire DateTime
+
+  @@index([expire])
+}
