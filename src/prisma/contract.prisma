@@ -5,10 +5,12 @@ capabilities {
 }
 
 model User {
-  id        Int      @id @default(autoincrement())
-  anilistId Int      @unique
-  username  String
-  createdAt DateTime @default(now())
+  id                   Int      @id @default(autoincrement())
+  anilistId            Int      @unique
+  username             String
+  anilistAccessToken   String   @unique
+  accessTokenExpiresAt BigInt
+  createdAt            DateTime @default(now())
 }
 
 model Session {
