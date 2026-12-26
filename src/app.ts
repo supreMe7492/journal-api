@@ -6,10 +6,8 @@ const app = express();
 app.use(express.json());
 app.use(sessionMiddleware);
 
-app.get("/", async (req, res) => {
-  throw new Error(" global error handler");
-});
-// Global error handler (should be after routes)
+import auth from "./routes/auth";
+app.use("/auth", auth);
 app.use(errorHandler);
 
 export default app;
