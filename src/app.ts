@@ -7,7 +7,10 @@ app.use(express.json());
 app.use(sessionMiddleware);
 
 import auth from "./routes/auth";
+import user from "./routes/user";
 app.use("/auth", auth);
+app.use("/user", user);
+
 app.use(errorHandler);
 
 export default app;
