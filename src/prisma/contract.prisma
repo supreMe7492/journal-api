@@ -5,13 +5,14 @@ capabilities {
 }
 
 model User {
-  id                   Int      @id @default(autoincrement())
-  anilistId            Int      @unique
+  id                   Int       @id @default(autoincrement())
+  anilistId            Int       @unique
   username             String
-  anilistAccessToken   String   @unique
+  anilistAccessToken   String
   anilistRefreshToken  String
   accessTokenExpiresAt BigInt
-  createdAt            DateTime @default(now())
+  createdAt            DateTime  @default(now())
+  journals             Journal[]
 }
 
 model Session {
@@ -20,4 +21,18 @@ model Session {
   expire DateTime
 
   @@index([expire])
+}
+
+model Journal {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  animeId   Int
+  content   String?
+  rating    Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, animeId])
 }

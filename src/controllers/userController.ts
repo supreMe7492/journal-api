@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { selectUser } from "../db/query";
+import { AnimeList } from "../model/anilist";
 const query = `query ($userId: Int!) {
   MediaListCollection(userId: $userId, type: ANIME) {
     lists {
@@ -21,8 +22,6 @@ const query = `query ($userId: Int!) {
           coverImage {
             large
           }
-          episodes
-          format
         }
       }
     }
@@ -53,8 +52,12 @@ async function getUserList(req: Request, res: Response) {
   });
 
   const data = await response.json();
+  const lists: AnimeList[] = data.data.MediaListCollection.lists;
 
-  res.json({ sucess: true, data: data });
+  const filteredLists = lists.filter(
+    (list) => list.status === "CURRENT" || list.status === "COMPLETED",
+  );
+  res.json({ sucess: true, data: filteredLists });
 }
 
 export { getUserList };
