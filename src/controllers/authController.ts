@@ -100,4 +100,15 @@ async function getToken(req: Request, res: Response, next: NextFunction) {
     });
   });
 }
-export { getCode, getToken, checkAuth };
+
+async function requireAuth(req: Request, res: Response, next: NextFunction) {
+  if (!req.session.userId || !req.session.anilistId) {
+    return res.status(401).json({
+      success: false,
+      message: "Authentication required",
+    });
+  }
+
+  next();
+}
+export { getCode, getToken, checkAuth, requireAuth };
