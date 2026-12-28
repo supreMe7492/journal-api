@@ -30,7 +30,7 @@ model Journal {
   content   String?
   rating    Int?
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
 
   user      User     @relation(fields: [userId], references: [id])
 

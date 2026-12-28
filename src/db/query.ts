@@ -1,5 +1,11 @@
 import { db } from "../prisma/db";
 import { AnilistViewer, AnilistToken } from "../model/anilist";
+
+type JournalData = {
+  content?: string | null;
+  rating?: number | null;
+};
+
 async function createUser(viewer: AnilistViewer, tokenData: AnilistToken) {
   const existingUser = await selectUser(viewer.id);
 
@@ -25,4 +31,43 @@ async function createUser(viewer: AnilistViewer, tokenData: AnilistToken) {
 async function selectUser(aniId: number) {
   return await db.orm.public.User.where({ anilistId: aniId }).first();
 }
-export { createUser, selectUser };
+
+async function createJournal(
+  userId: number,
+  animeId: number,
+  data: JournalData,
+) {
+  return await db.orm.public.Journal.create({ userId, animeId, ...data });
+}
+
+async function selectJournal(userId: number, animeId: number) {
+  return await db.orm.public.Journal.where({ userId, animeId }).first();
+}
+
+async function selectJournals(userId: number) {
+  return await db.orm.public.Journal.where({ userId }).all();
+}
+
+async function updateJournal(
+  userId: number,
+  animeId: number,
+  data: JournalData,
+) {
+  return await db.orm.public.Journal.where({ userId, animeId }).updateFirst(
+    data,
+  );
+}
+
+async function deleteJournal(userId: number, animeId: number) {
+  return await db.orm.public.Journal.where({ userId, animeId }).deleteFirst();
+}
+
+export {
+  createUser,
+  selectUser,
+  createJournal,
+  selectJournal,
+  selectJournals,
+  updateJournal,
+  deleteJournal,
+};
