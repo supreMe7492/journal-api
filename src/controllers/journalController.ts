@@ -19,14 +19,14 @@ async function getJournals(req: Request, res: Response) {
 async function postJournal(req: Request, res: Response) {
   const userId = req.session.userId;
   const animeId = req.body.animeId;
-  const contentData = req.body.contentData;
+  const content = req.body.content;
   if (!userId) {
     return res.status(404).json({ message: "user not found" });
   }
   if (!animeId) {
     return res.status(404).json({ message: "anime not found" });
   }
-  const data = await createJournal(userId, animeId, contentData);
+  const data = await createJournal(userId, animeId, content);
   res.json({ success: true, data });
 }
 
@@ -40,4 +40,16 @@ async function getJournal(req: Request, res: Response) {
   res.json({ success: true, data });
 }
 
-export { getJournals, postJournal, getJournal };
+async function patchJournal(req: Request, res: Response) {
+  const userId = req.session.userId;
+  const animeId = Number(req.params.animeId);
+  const content = req.body.content;
+  if (!userId) {
+    return res.status(404).json({ message: "user not found" });
+  }
+
+  const data = await updateJournal(userId, animeId, content);
+  res.json({ success: true, message: "updated successfully", data });
+}
+
+export { getJournals, postJournal, getJournal, patchJournal };
