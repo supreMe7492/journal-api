@@ -40,7 +40,9 @@ async function createJournal(
 }
 
 async function selectJournal(userId: number, animeId: number) {
-  return await db.orm.public.Journal.where({ userId, animeId }).first();
+  return await db.orm.public.Journal.where({ userId, animeId })
+    .select("id", "animeId", "content", "createdAt", "updatedAt")
+    .first();
 }
 
 async function selectJournals(userId: number) {
