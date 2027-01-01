@@ -54,13 +54,6 @@
                   "kind": "scalar"
                 }
               },
-              "rating": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/int4@1",
-                  "kind": "scalar"
-                }
-              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -110,9 +103,6 @@
                 },
                 "id": {
                   "column": "id"
-                },
-                "rating": {
-                  "column": "rating"
                 },
                 "updatedAt": {
                   "column": "updatedAt"
@@ -311,11 +301,6 @@
                   },
                   "nullable": false
                 },
-                "rating": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": true
-                },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -484,7 +469,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "b3e529fdda799eadb63c4063d65e03f4cd3a3b4e8b923a76949128ba5ebcb1b9"
+    "storageHash": "21732de1988aca4ea708d660b23823adab0b2a31015ed176e9f2ee1d8271eb21"
   },
   "execution": {
     "executionHash": "833dbe1743ef2fde3391df543496d0a13a8c0fa0662c49d5f098e2d1b56c439d",

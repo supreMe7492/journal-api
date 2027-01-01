@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'b3e529fdda799eadb63c4063d65e03f4cd3a3b4e8b923a76949128ba5ebcb1b9'>;
+  StorageHashBase<'21732de1988aca4ea708d660b23823adab0b2a31015ed176e9f2ee1d8271eb21'>;
 export type ExecutionHash =
   ExecutionHashBase<'833dbe1743ef2fde3391df543496d0a13a8c0fa0662c49d5f098e2d1b56c439d'>;
 export type ProfileHash =
@@ -329,7 +329,6 @@ export namespace Models {
     content: FieldOutputTypes['public']['Journal']['content'];
     createdAt: FieldOutputTypes['public']['Journal']['createdAt'];
     id: FieldOutputTypes['public']['Journal']['id'];
-    rating: FieldOutputTypes['public']['Journal']['rating'];
     updatedAt: FieldOutputTypes['public']['Journal']['updatedAt'];
     userId: FieldOutputTypes['public']['Journal']['userId'];
     user: public_User;
@@ -410,12 +409,6 @@ type ContractBase = Omit<
                     readonly kind: 'function';
                     readonly expression: 'autoincrement()';
                   };
-                  readonly many: false;
-                };
-                readonly rating: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly updatedAt: {
@@ -588,10 +581,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly rating: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
               readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -624,7 +613,6 @@ type ContractBase = Omit<
                 readonly content: { readonly column: 'content' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
-                readonly rating: { readonly column: 'rating' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };
               };
