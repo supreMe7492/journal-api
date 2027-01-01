@@ -8,9 +8,10 @@ app.use(sessionMiddleware);
 
 import auth from "./routes/auth";
 import user from "./routes/user";
+import search from "./routes/search";
 app.use("/auth", auth);
 app.use("/user", user);
-
+app.use("/search", search);
 app.use(errorHandler);
 
 export default app;
