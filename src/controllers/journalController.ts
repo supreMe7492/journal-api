@@ -30,4 +30,14 @@ async function postJournal(req: Request, res: Response) {
   res.json({ success: true, data });
 }
 
-export { getJournals, postJournal };
+async function getJournal(req: Request, res: Response) {
+  const userId = req.session.userId;
+  if (!userId) {
+    return res.status(404).json({ message: "user not found" });
+  }
+  const animeId = Number(req.params.animeId);
+  const data = await selectJournal(userId, animeId);
+  res.json({ success: true, data });
+}
+
+export { getJournals, postJournal, getJournal };
