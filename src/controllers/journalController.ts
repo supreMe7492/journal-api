@@ -52,4 +52,14 @@ async function patchJournal(req: Request, res: Response) {
   res.json({ success: true, message: "updated successfully", data });
 }
 
-export { getJournals, postJournal, getJournal, patchJournal };
+async function removeJournal(req: Request, res: Response) {
+  const userId = req.session.userId;
+  const animeId = Number(req.params.animeId);
+  if (!userId) {
+    return res.status(404).json({ message: "user not found" });
+  }
+
+  await deleteJournal(userId, animeId);
+  res.json({ success: true, message: "deleted successfully" });
+}
+export { getJournals, postJournal, getJournal, patchJournal, removeJournal };
