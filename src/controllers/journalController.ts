@@ -37,6 +37,12 @@ async function getJournal(req: Request, res: Response) {
   }
   const animeId = Number(req.params.animeId);
   const data = await selectJournal(userId, animeId);
+  if (!data) {
+    return res.status(404).json({
+      success: false,
+      message: "Journal not found",
+    });
+  }
   res.json({ success: true, data });
 }
 
@@ -49,6 +55,12 @@ async function patchJournal(req: Request, res: Response) {
   }
 
   const data = await updateJournal(userId, animeId, content);
+  if (!data) {
+    return res.status(404).json({
+      success: false,
+      message: "Journal not found",
+    });
+  }
   res.json({ success: true, message: "updated successfully", data });
 }
 
