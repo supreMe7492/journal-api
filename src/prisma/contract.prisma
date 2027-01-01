@@ -28,7 +28,6 @@ model Journal {
   userId    Int
   animeId   Int
   content   String?
-  rating    Int?
   createdAt DateTime @default(now())
   updatedAt DateTime @onCreate(now()) @onUpdate(now())
 

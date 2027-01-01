@@ -3,7 +3,6 @@ import { AnilistViewer, AnilistToken } from "../model/anilist";
 
 type JournalData = {
   content?: string | null;
-  rating?: number | null;
 };
 
 async function createUser(viewer: AnilistViewer, tokenData: AnilistToken) {
